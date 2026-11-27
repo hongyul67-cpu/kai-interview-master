@@ -297,7 +297,7 @@ function finish() {
   }
   const again = el(`<div class="card row" style="justify-content:center">
     <button class="btn btn-primary" id="qzAgain">${isExam ? '🏁 종합시험 다시' : '✏️ 연습 다시'}</button>
-    <button class="btn" id="qzHome">퀴즈 처음으로</button></div>`);
+    <button class="btn" id="qzHome">🏠 처음으로</button></div>`);
   box.appendChild(again);
   const lastMode = quiz.mode;
   again.querySelector('#qzAgain').onclick = () => lastMode === 'exam' ? start('exam', pool('all')) : start('practice', pool(pickUnit));
@@ -341,7 +341,7 @@ function note() {
     <b>📕 오답노트 ${w.length}문항</b>
     <span class="row"><button class="btn btn-sm" id="nbRetry" ${w.length ? '' : 'disabled'}>🔁 다시 풀기</button>
       <button class="btn btn-sm" id="nbClear" ${w.length ? '' : 'disabled'}>비우기</button>
-      <button class="btn btn-sm" id="nbBack">← 퀴즈 처음</button></span></div>`));
+      <button class="btn btn-sm" id="nbBack">🏠 처음으로</button></span></div>`));
   if (!w.length) box.appendChild(el('<div class="card empty">🗒️ 틀린 문제가 없습니다.</div>'));
   w.forEach(x => {
     const q = x.q;

@@ -271,7 +271,7 @@ function renderUnit(v, id) {
   if (!u) {
     const p = PLAN_L.find(x => x[0] === id);
     v.appendChild(el(`<div class="card empty">${p ? `${p[1]} ${esc(p[2])}<br>` : ''}이 단원은 준비 중입니다.<br><br>
-      <button class="btn" id="bk">← 단원 목록</button></div>`));
+      <button class="btn" id="bk">← 뒤로</button></div>`));
     $('#bk').onclick = () => go('learn');
     return;
   }
