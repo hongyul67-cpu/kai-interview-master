@@ -171,6 +171,7 @@ function renderHome(v) {
       <button class="btn btn-primary" id="hmMock" ${Q.length ? '' : 'disabled'}>🎲 무작위 ${MOCK_N}문항 시작</button>
       ${coreQ.length ? `<button class="btn btn-core" id="hmCore">⭐ 중요 질문 ${coreQ.length}개 연습</button>` : ''}
       ${flagN ? `<button class="btn" id="hmFlag">📌 다시 볼 질문 ${flagN}개 연습</button>` : ''}
+      <a class="btn btn-primary" id="hmPair" href="classroom.html">짝 면접 수업 · PC와 A4</a>
       <button class="btn" id="hmSum">🖨 면접 전날 A4 요약</button>
     </div>
     ${Q.length ? '' : '<div class="muted" style="margin-top:6px">면접 질문을 준비하고 있습니다.</div>'}
@@ -424,12 +425,13 @@ function renderIv(v, pick) {
       <b>🎤 말하기 연습</b>은 질문만 보여 주고 ${SPEAK_SEC}초를 잽니다 — 실제로 소리 내어 답한 뒤 스스로 평가하세요.</div>
     <div class="muted" style="margin-top:6px">🎙 <b>녹음</b>이 켜져 있으면(처음 한 번 마이크 허용) 내 답변을 바로 <b>다시 들어 볼 수 있습니다</b>.
       녹음은 이 기기 화면에만 있고 어디에도 보내거나 저장하지 않으며, 연습을 끝내면 지워집니다. 연습 화면에서 끌 수 있습니다.</div>
-    <div class="explain" style="margin-top:8px"><span class="pill core">⭐ 필수</span> 누구나 받는 기본 질문 ·
+    <div class="explain" style="margin-top:8px"><span class="pill core">⭐ 필수</span> 수업에서 먼저 연습할 질문 ·
       <span class="pill heard">🔁 복원 질문 · 중요</span> 실제 기출은 아니지만 선배들의 응시 후기로 되살린 질문 — 둘 다 <b>묶음마다 앞에</b> 두었습니다.</div>
     <div class="row" style="margin-top:10px">
       <button class="btn btn-core" id="ivCore" ${imp.length ? '' : 'disabled'}>⭐ 중요 질문 ${imp.length}개 말하기 연습</button>
       <button class="btn btn-primary" id="ivMock" ${Q.length ? '' : 'disabled'}>🎲 무작위 모의면접 ${MOCK_N}문항</button>
       <button class="btn" id="ivFlag" ${flagged.length ? '' : 'disabled'}>📌 다시 볼 질문 ${flagged.length}개 연습</button>
+      <a class="btn btn-primary" href="classroom.html">짝 면접 수업 · PC와 A4</a>
       <button class="btn" id="ivSum">🖨 면접 전날 A4 요약</button>
     </div>
   </div>`));
@@ -577,7 +579,7 @@ function answerHtml(it) {
     ${it.heard ? `<div class="heardline">🔁 <b>복원 질문 · 중요</b> — 실제 기출이 아니라 선배 응시 후기로 되살린 질문입니다.<br><span>${txt(it.heard)}</span></div>` : ''}
     ${it.why ? `<div class="lbl">🎯 면접관이 확인하려는 것</div><div>${txt(it.why)}</div>` : ''}
     ${star}
-    ${(it.keys || []).length ? `<div class="lbl">🔑 꼭 넣을 키워드</div><div class="keys">${it.keys.map(k => `<span>${txt(k)}</span>`).join('')}</div>` : ''}
+    ${(it.keys || []).length ? `<div class="lbl">🔑 답변에서 확인할 내용 · 자기 경험과 다른 부분은 바꾸세요</div><div class="keys">${it.keys.map(k => `<span>${txt(k)}</span>`).join('')}</div>` : ''}
     ${it.model ? `<div class="lbl">🗣️ 모범 답변 예시 <span class="muted" style="font-weight:600">— [ ] 는 내 경험으로 바꾸기</span></div><div class="model">${txt(it.model)}</div>` : ''}
     ${it.tip ? `<div class="lbl">⚠️ 주의</div><div class="tip">${txt(it.tip)}</div>` : ''}
     ${(it.follow || []).length ? `<div class="lbl">🔗 꼬리 질문 — 이것까지 답해 보기</div><ol class="follow">${it.follow.map(f => `<li>${txt(f)}</li>`).join('')}</ol>` : ''}`;
@@ -793,11 +795,11 @@ function drawRunA(used, timeUp, clip) {
 
   const ev = el(`<div class="card">
     <h3>✍️ 스스로 평가</h3>
-    ${keys.length ? `<div class="muted" style="margin-bottom:8px">방금 <b>실제로 말한</b> 키워드에만 체크하세요.</div>
+    ${keys.length ? `<div class="muted" style="margin-bottom:8px">같은 뜻을 자기 말로 표현했다면 체크하세요. 본인 경험과 다른 예시를 그대로 말하지 마세요.</div>
       <div class="kcheck">${keys.map((k, i) => `<label><input type="checkbox" data-k="${i}"> ${txt(k)}</label>`).join('')}</div>`
       : '<div class="muted" style="margin-bottom:8px">아래 모범 답변과 비교해 스스로 수준을 고르세요.</div>'}
     <div class="row" style="margin-top:12px;align-items:center">
-      <span class="muted">내 수준</span> <span class="lv" id="rnLv">–</span>
+      <span class="muted">연습용 자기 점검 · 채용 평가와 무관</span> <span class="lv" id="rnLv">–</span>
       <span class="muted" id="rnWhy"></span>
     </div>
     <div class="row" style="margin-top:8px">
@@ -1039,7 +1041,7 @@ function renderPt(v) {
 
   v.appendChild(el(`<div class="card">
     <h3><span class="num">3</span> 발표 구성 틀 — 슬라이드 순서</h3>
-    <div class="muted" style="margin-bottom:8px"><span class="pill core">⭐ 필수</span> 세 장(경력·자격증·성장 목표)은 빠지면 안 됩니다. 한 장 = 한 메시지, 글자는 적게 사진은 크게.</div>
+    <div class="muted" style="margin-bottom:8px"><span class="pill core">⭐ 연습</span> 수업용 구성 예시입니다. 경력이나 자격증이 없으면 사실대로 밝히고, 실제로 참여한 과제와 준비 중인 내용을 구분하세요. 제출 전 해당 공고의 요구 사항을 확인하세요.</div>
     <ol class="slides">${PT_SLIDES.map(([h, d, m]) => `<li class="${m ? 'must' : ''}"><b>${m ? '⭐ ' : ''}${esc(h)}</b><span>${esc(d)}</span></li>`).join('')}</ol>
     <div class="tip" style="margin-top:10px">⚠️ 회사 로고·기밀 자료·다른 사람 사진은 넣지 않습니다. 인터넷에서 가져온 그림은 출처를 적습니다. 발표 내용과 자기소개서가 서로 어긋나지 않게 맞춰 두세요.</div>
   </div>`));

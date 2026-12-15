@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기록을 근거로 말하기 | KAI 짝 면접</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#142e45;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}main{max-width:930px;margin:auto;padding:16px}article,section{background:white;border:1px solid #cdd9e3;border-radius:18px;padding:clamp(14px,3vw,26px);margin:14px 0}
+h1{font-size:clamp(24px,4vw,34px);margin:4px 0}h2{font-size:19px;margin:5px 0}p{margin:8px 0}button,a,select{font:inherit;min-height:40px;color:#123b59;background:#fff;border:1px solid #9db4c6;border-radius:11px;padding:7px 13px;cursor:pointer;text-decoration:none;max-width:100%;font-weight:650}button:hover,a:hover{border-color:#00457b;background:#e2f6fd}button.primary,button[aria-pressed=true]{background:#075276;border-color:#075276;color:white}button:disabled{cursor:default}
+nav,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav{justify-content:space-between}small{font-size:14px;font-weight:700;letter-spacing:.025em;color:#006969}
+summary{cursor:pointer;font-weight:700;padding:8px 0}svg{display:block;width:100%;height:auto;max-height:240px;margin:18px auto}text{font-family:system-ui,sans-serif;text-anchor:middle;fill:#142e45}textarea{display:block;resize:vertical;width:100%;min-height:85px;border:1px solid #8da4b7;border-radius:8px;padding:10px;font:inherit;margin-bottom:8px}label{display:block;margin:9px 0}input{width:20px;height:20px;vertical-align:middle}li{padding:3px}ol{padding-left:22px}#feedback,#evidence{white-space:pre-wrap;color:#075c5b;font-weight:700}#example{background:#edf8f5;padding:10px;border-left:4px solid #007472}#printout,[hidden]{display:none!important}
+@page{size:A4;margin:15mm}@media print{body{background:white;font:12pt/1.5 sans-serif}main{padding:0}nav,.row,.screen,section{display:none!important}article{border:0;padding:0}#printout{display:block!important}svg{max-width:164mm}h1{font-size:20pt}.line{height:11mm;border-bottom:1px solid #637281}.box{margin:7mm 0;break-inside:avoid}}
+</style>
+<main>
+<nav><a href="./#iv">← 면접 연습</a><select id="case" aria-label="수업 장"><option>1장 · 공구 수량</option><option>2장 · 작업 중단</option><option>3장 · 개선 성과</option></select></nav>
+<article>
+<small id="stage"></small><h1 id="title"></h1>
+<p id="prompt"></p>
+<svg viewBox="0 0 540 149" role="img" aria-labelledby="desc"><title id="desc"></title>
+<rect x="1" y="1" width="245" height="146" rx="15" stroke="#9db4c6" fill="#eff6fc"/><rect x="294" y="1" width="245" height="146" rx="15" stroke="#72babc" fill="#ebf9f6"/>
+<g font-size="21"><text x="124" y="40" id="a"></text><text x="416" y="40" id="b"></text></g>
+<g font-weight="760" font-size="31"><text x="124" y="95" id="c"></text><text x="416" y="95" id="d"></text></g>
+<path d="M253 76 h30 m-10 -10 10 10 -10 10" fill="none" stroke="#426989" stroke-width="4"/>
+</svg>
+<h2 id="ask"></h2>
+<div class="row"><button id="teach">교사 설명</button><button id="review" class="primary">같이 복습하자</button><button id="work">PC 짝 활동지</button><button id="paper">A4 인쇄</button></div>
+<div id="example" class="screen" hidden></div>
+<div id="printout"><p>학번·이름 _____________________　 짝 _____________________</p>
+<div class="box"><b>1회　내가 본 사실과 답변</b><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="box"><b>2회　역할을 바꿔 같은 질문에 답하기</b><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<p>짝 확인　□ 두 기록을 근거로 삼았다　□ 사실과 판단을 구분했다</p>
+<p>확인한 근거 한 가지와 더 물어볼 내용</p><div class="line"></div><div class="line"></div></div>
+</article>
+<section hidden id="activity"><h2 id="task"></h2><div class="row" id="options"></div><p id="feedback" role="status"></p>
+<div id="pair" hidden>
+<p>각자 먼저 선택하고 말하세요. 짝은 화면의 두 기록을 짚어 답변의 근거를 확인합니다. 이름이나 개인 정보는 입력하지 마세요. 새로고침하면 답이 지워집니다.</p>
+<label>답변 초안<textarea id="draft" maxlength="360" placeholder="두 기록에서 확인한 사실과 내 판단을 적어 보세요."></textarea></label><label>짝이 확인한 근거<textarea id="reason" maxlength="180" placeholder="어느 기록이 답변을 뒷받침하나요?"></textarea></label>
+<button id="next" class="primary">역할 교대</button><p role="status" id="evidence"></p></div>
+</section>
+<section id="guide"><details><summary>교사 진행표 · 기록을 근거로 말하기</summary><ol>
+<li>첫 시간에는 1장을 열고 “두 칸의 기록에서 무엇이 달라졌나요?”라고 묻습니다. 학생이 한 칸을 고르고 이유를 말하면 교사 설명을 펼칩니다. 같이 복습하자를 눌러 두 기록을 대조합니다.</li>
+<li>둘째 시간에는 교사 설명을 한 번 읽어 시범을 보입니다. PC 짝 활동지를 열고 A가 선택한 뒤 답합니다. B가 그림에서 근거를 확인해 적고 역할을 바꿉니다. 2장과 3장은 같은 방식으로 적용합니다.</li>
+<li>세 장을 마친 뒤 단원 끝 형성평가로 옮깁니다. 아래 연습 자료는 새 탭을 닫으면 이 장에 돌아옵니다.</li></ol></details>
+<div class="row"><a href="./#field/L9" target="_blank" rel="noopener">현장 대응표 · 응용 ↗</a><a href="./#iv" target="_blank" rel="noopener">면접 질문 모음 ↗</a><a href="./#pt" target="_blank" rel="noopener">발표 준비 · 응용 ↗</a><button id="exam">단원 끝 형성평가</button></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),data=[
+['공구함에 한 개가 비었다','기록과 실제 수량을 비교하세요.','작업 전 수량','작업 후 수량','12개','11개','공구 하나가 보이지 않습니다. 가장 먼저 어떻게 하겠습니까?','열두 개에서 열한 개로 줄어 하나가 부족합니다. 작업을 멈추고 즉시 보고한 뒤 정해진 절차에 따라 수량과 기록 확인을 돕겠습니다.',['자리를 떠난 뒤 다음 날 다시 센다','작업을 멈추고 바로 보고한다'],1,'수량 차이는 확인할 수 있지만 공구가 어디에 있는지는 아직 알 수 없습니다. 혼자 추측하며 보고를 늦추지 않습니다.'],
+['중단된 작업을 인계받았다','기록된 사실과 동료가 기억한 내용을 나눠 보세요.','기록에 남은 단계','구두로 들은 단계','3단계 완료','4단계 완료','두 기록이 다릅니다. 어디서부터 이어갈지 어떻게 판단하겠습니까?','기록에는 3단계, 인계받은 말로는 4단계입니다. 완료 상태를 실제 기록과 대조하고 책임자에게 확인한 뒤 정해진 절차에 따라 재개하겠습니다.',['실제 상태와 기록을 대조해 확인한다','말을 믿고 바로 5단계를 시작한다'],0,'누락과 중복을 막으려면 확인하기 전에는 어느 단계도 임의로 진행하지 않습니다.'],
+['개선 성과를 설명한다','각각 20개를 검사한 두 실습 기록입니다.','첫 실습 재작업','다음 실습 재작업','4개 / 20개','2개 / 20개','이 자료로 확인한 변화와 더 확인할 점을 어떻게 말하겠습니까?','재작업이 4개에서 2개로 줄었습니다. 재작업 비율은 20%에서 10%로 10%포인트 낮아졌습니다. 제가 기여한 부분과 원인은 기록을 더 확인해야 합니다.',['내가 혼자 개선했다고 결론을 낸다','확인한 차이를 말하고 원인은 따로 살핀다'],1,'수량과 비율의 변화는 보입니다. 원인과 개인의 기여는 이 두 수치만으로 확정할 수 없습니다.']
+];
+let current,round=0,mode='',choice=-1,first='';
+const original=Number(location.hash.slice(1));if([1,2,3].includes(original))$('case').selectedIndex=original-1;
+function openPage(){
+history.replaceState(null,'','#'+($('case').selectedIndex+1));current=data[$('case').selectedIndex];const [title,prompt,a,b,c,d,ask,example]=current;
+Object.entries({title,prompt,a,b,c,d,ask,example,desc:[a,c,b,d].join(' '),stage:'기록을 근거로 말하기　/　'+($('case').selectedIndex+1)+'장'}).forEach(([k,v])=>$(k).textContent=v);
+$('activity').hidden=$('example').hidden=true;
+}
+function run(m,n=0){
+round=n;mode=m;choice=-1;
+$('example').hidden=true;$('activity').hidden=false;$('pair').hidden=m!=='pair';
+$('task').textContent=m==='pair'?(n?'2회 · B 답변, A 확인':'1회 · A 답변, B 확인'):m==='test'?'단원 끝 형성평가 · 자료 해석':'같이 복습하자 · 어떤 판단이 적절한가요?';
+$('next').textContent=n?'두 역할 마치기':'역할 교대';$('draft').value=$('reason').value=$('evidence').textContent=$('feedback').textContent='';
+$('options').replaceChildren();
+const [opts,key,why]=m==='test'?[['비율이 10%포인트 낮아졌다','작업자가 바뀐 것이 원인이다'],0,'두 비율은 4÷20=20%, 2÷20=10%입니다. 차이는 10%포인트이고, 원인에 관한 자료는 없습니다.']:current.slice(8);
+opts.forEach((opt,i)=>{const b=document.createElement('button');b.textContent=opt;b.onclick=()=>{if(choice!==-1)return;choice=i;b.setAttribute('aria-pressed','true');for(const el of $('options').children)el.disabled=true;
+$('feedback').textContent=m==='pair'?'선택한 근거를 짝에게 말해 보세요.':(i===key?'맞았습니다. ':'다시 살펴보세요. ')+why;};$('options').append(b)});
+$('activity').scrollIntoView({block:'nearest'});
+}
+$('case').onchange=openPage;
+$('teach').onclick=()=>{$('example').hidden=!$('example').hidden;$('activity').hidden=true};
+$('review').onclick=()=>run('review');$('work').onclick=()=>run('pair');
+$('paper').onclick=()=>print();$('exam').onclick=()=>{$('case').selectedIndex=2;openPage();run('test')};
+$('next').onclick=()=>{
+if(choice===-1||!$('draft').value.trim()||!$('reason').value.trim()){$('evidence').textContent='선택, 답변, 짝이 확인한 근거를 모두 마쳐 주세요.';return}
+const answer=$('draft').value.trim()+' / 근거 '+$('reason').value.trim();
+if(!round){first=answer;run('pair',1);return}
+$('pair').hidden=true;$('feedback').textContent='두 역할을 마쳤습니다. '+current[10]+'\nA · '+first+'\nB · '+answer;$('task').textContent='함께 확인할 근거';$('options').replaceChildren();
+};
+openPage();
+</script></html>
